@@ -266,12 +266,6 @@
         <a href="/{{ slug }}/dashboard" class="admin-link {{ 'active' if active_tab == 'dashboard' }}">
           📊 Dashboard
         </a>
-        <a href="/{{ slug }}/payments" class="admin-link {{ 'active' if active_tab == 'payments' }}">
-          💳 Payments
-          {% if pending_payments_count and pending_payments_count > 0 %}
-          <span class="badge-count">{{ pending_payments_count }}</span>
-          {% endif %}
-        </a>
         <a href="/{{ slug }}/teams" class="admin-link {{ 'active' if active_tab == 'teams' }}">
           👥 Teams &amp; Rosters
         </a>

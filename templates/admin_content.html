@@ -657,10 +657,8 @@
           <div>
             <label class="form-label">DELIVERABLE SUBMISSION TYPE</label>
             <select name="submission_type" class="form-control">
-              <option value="deck">Pitch Deck / Presentation (PPT / PDF Upload + Drive Link)</option>
-              <option value="progress">Mid-Hack Progress (Public GitHub Repository)</option>
-              <option value="final">Final Delivery (Live Deployed URL + Demo Video + GitHub)</option>
-              <option value="custom">General / Custom (Project Abstract + Deliverable Link + Optional File)</option>
+              <option value="ppt_deck">PPT Screening (PDF Upload)</option>
+              <option value="offline_final">Offline Finale (No Online Upload)</option>
             </select>
           </div>
         </div>
@@ -1616,10 +1614,8 @@ function openEditRoundModalFromBtn(btn) {
 
 function openEditRoundModal(id, roundNum, title, stage, subType, desc, sYear, sMonth, sDay, sHour, sMin, sAmpm, eYear, eMonth, eDay, eHour, eMin, eAmpm) {
   const subTypeOptions = `
-    <option value="deck" ${subType === 'deck' ? 'selected' : ''}>Pitch Deck / Presentation (PPT / PDF Upload + Drive Link)</option>
-    <option value="progress" ${subType === 'progress' ? 'selected' : ''}>Mid-Hack Progress (Public GitHub Repository)</option>
-    <option value="final" ${subType === 'final' ? 'selected' : ''}>Final Delivery (Live Deployed URL + Demo Video + GitHub)</option>
-    <option value="custom" ${subType === 'custom' ? 'selected' : ''}>General / Custom (Project Abstract + Deliverable Link + Optional File)</option>
+    <option value="ppt_deck" ${subType === 'ppt_deck' ? 'selected' : ''}>PPT Screening (PDF Upload)</option>
+    <option value="offline_final" ${subType === 'offline_final' ? 'selected' : ''}>Offline Finale (No Online Upload)</option>
   `;
 
   const startDropdowns = renderDateDropdowns('start', {

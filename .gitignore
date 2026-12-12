@@ -20,6 +20,11 @@ instance/*.db
 # Uploaded payment screenshots
 static/uploads/
 
+# Logs
+flask-server.err.log
+flask-server.out.log
+*.log
+
 # OS & Editor files
 .DS_Store
 Thumbs.db

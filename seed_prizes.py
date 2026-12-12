@@ -50,30 +50,19 @@ def init_prize_tables(db_path):
         );
         """)
 
-        row = c.execute("SELECT COUNT(*) FROM prize_podium").fetchone()
+        row = c.execute("SELECT COUNT(*) FROM prize_overview").fetchone()
         if not row or row[0] == 0:
             # 1. prize_overview
             overview = [
-                ("total_pool", "₹50,000+"),
-                ("cash_pool", "₹50,000"),
+                ("total_pool", "₹50K+"),
+                ("cash_pool", "₹15K+"),
                 ("perks_val", "Exciting Goodies, Cloud Credits & Swag"),
                 ("headline", "Compete for Glory, Cash & Career-Defining Opportunities"),
                 ("sub", "ACM CodeNite 2027 features an exciting prize pool designed to reward technical depth, creative innovation, and tangible execution.")
             ]
             c.executemany("INSERT OR REPLACE INTO prize_overview(key, value) VALUES(?, ?)", overview)
 
-            # 2. prize_podium
-            podium = [
-                (1, "Grand Champion (1st Place)", "₹25,000", "🥇 1st Place", "ACM CodeNite Winner Trophy & Gold Medals", "#eab308", "linear-gradient(135deg,#fffbeb,#fef3c7)",
-                 "₹25,000 Direct Cash Award\nFast-track Direct Internship Interviews with Sponsor Companies\nACM CodeNite Grand Champion Trophy & Gold Medals\nCloud Infrastructure Credits & Partner Perks\nExclusive Winner Swag Kits & Framed Certificates of Grand Excellence", 1),
-                (2, "1st Runner-Up (2nd Place)", "₹15,000", "🥈 2nd Place", "Runner-Up Trophy & Silver Medals", "#94a3b8", "linear-gradient(135deg,#f8fafc,#f1f5f9)",
-                 "₹15,000 Direct Cash Award\nDirect Interviews for Tech Opportunities\nOfficial Runner-Up Trophy & Silver Medals\nDeveloper Tooling Credits\nPremium Runner-Up Swag Kits & Certificates of Excellence", 2),
-                (3, "2nd Runner-Up (3rd Place)", "₹10,000", "🥉 3rd Place", "2nd Runner-Up Trophy & Bronze Medals", "#d97706", "linear-gradient(135deg,#fffbeb,#fed7aa)",
-                 "₹10,000 Direct Cash Award\nCurated Career Mentorship & Network Access\nOfficial 2nd Runner-Up Trophy & Bronze Medals\nDeveloper Tooling Credits\nOfficial Swag Box & Certificates of Excellence", 3)
-            ]
-            c.executemany("INSERT INTO prize_podium(rank, title, amount, badge, trophy, color_accent, gradient, perks, order_idx) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)", podium)
-
-            # 3. prize_perks
+            # 2. prize_perks
             perks = [
                 ("Official ACM & MITS Certificates", "Nationally recognized verified Certificate of Participation for every attendee who builds and presents their solution.", "doc", 1),
                 ("Free Cloud Credits & Developer Perks", "Free cloud computing credits, API keys, and premium developer tools from hackathon partners and sponsors.", "globe", 2),

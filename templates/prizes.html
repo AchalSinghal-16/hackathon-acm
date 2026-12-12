@@ -1,5 +1,5 @@
 {% extends 'base.html' %}{% block main %}
-<div class="reg-container" style="max-width:1480px;padding-top:24px;">
+<div class="reg-container">
 
   <!-- PRIZES HERO BANNER -->
   <div class="prize-hero">
@@ -13,50 +13,56 @@
       {{ overview.get('sub', "ACM CodeNite 2027 features a massive prize pool designed to reward technical depth, creative innovation, and tangible execution.") }}
     </p>
 
-    <div class="prize-stats-strip">
-      <div class="stat-pill">{{ icon('trophy') }} Total Prize Pool: <b>{{ overview.get('total_pool', '₹50,000+') }}</b></div>
-      <div class="stat-pill">{{ icon('bolt') }} Direct Cash Awards: <b>{{ overview.get('cash_pool', '₹50,000') }}</b></div>
-      <div class="stat-pill">{{ icon('globe') }} Cloud Credits &amp; Tools: <b>{{ overview.get('perks_val', 'Exciting Goodies & Perks') }}</b></div>
-      <div class="stat-pill">{{ icon('users') }} <b>Paid Internship Interviews</b></div>
-      <div class="stat-pill">{{ icon('check') }} <b>Swag Boxes &amp; Verified Certificates</b></div>
+    <div class="prize-summary-grid">
+      <article class="prize-summary-card">
+        <span class="prize-summary-icon">{{ icon('trophy') }}</span>
+        <span class="prize-summary-label">Total Prize Pool</span>
+        <strong>{{ overview.get('total_pool', '₹50K+') }}</strong>
+      </article>
+      <article class="prize-summary-card">
+        <span class="prize-summary-icon">{{ icon('bolt') }}</span>
+        <span class="prize-summary-label">Direct Cash Awards</span>
+        <strong>{{ overview.get('cash_pool', '₹15K+') }}</strong>
+      </article>
     </div>
   </div>
 
-  <!-- SECTION 1: PODIUM PRIZES (TOP 3) -->
-  <div class="sec-head" style="margin-top:36px;">
-    <span class="sec-badge">{{ icon('trophy') }} Grand Winners</span>
-    <h2 class="sec-title">The Flagship <em>Podium</em></h2>
-    <p class="sec-sub">The top 3 engineering teams of ACM CodeNite 2027 walk away with massive cash awards, trophies, and direct corporate recruitment access.</p>
-  </div>
-
-  <div class="podium-grid">
-    {% for p in podium %}
-    <div class="podium-card rank-{{ p.rank }}" style="border-top: 5px solid {{ p.color_accent }};">
-      <div class="podium-badge-wrap">
-        <span class="podium-rank-badge" style="background:{{ p.color_accent }};color:#fff;">
-          {{ p.badge }}
-        </span>
-      </div>
-
-      <div class="podium-cash-box">
-        <span class="cash-label">CASH PRIZE</span>
-        <h3 class="cash-amount" style="color:{{ p.color_accent }};">{{ p.amount }}</h3>
-      </div>
-
-      <h4 class="podium-title">{{ p.title }}</h4>
-      <p class="podium-trophy">{{ icon('trophy') }} <b>Trophy:</b> {{ p.trophy }}</p>
-
-      <div class="podium-perks-list">
-        <div class="perks-head">Winner Perks &amp; Recognition:</div>
-        <ul>
-          {% for perk in p.perks_list %}
-          <li>{{ icon('check') }} <span>{{ perk }}</span></li>
-          {% endfor %}
-        </ul>
-      </div>
+  {% if podium %}
+    <!-- SECTION 1: PODIUM PRIZES -->
+    <div class="sec-head" style="margin-top:36px;">
+      <span class="sec-badge">{{ icon('trophy') }} Grand Winners</span>
+      <h2 class="sec-title">The Flagship <em>Podium</em></h2>
     </div>
-    {% endfor %}
-  </div>
+
+    <div class="podium-grid">
+      {% for p in podium %}
+      <div class="podium-card rank-{{ p.rank }}" style="border-top: 5px solid {{ p.color_accent }};">
+        <div class="podium-badge-wrap">
+          <span class="podium-rank-badge" style="background:{{ p.color_accent }};color:#fff;">
+            {{ p.badge }}
+          </span>
+        </div>
+
+        <div class="podium-cash-box">
+          <span class="cash-label">CASH PRIZE</span>
+          <h3 class="cash-amount" style="color:{{ p.color_accent }};">{{ p.amount }}</h3>
+        </div>
+
+        <h4 class="podium-title">{{ p.title }}</h4>
+        <p class="podium-trophy">{{ icon('trophy') }} <b>Trophy:</b> {{ p.trophy }}</p>
+
+        <div class="podium-perks-list">
+          <div class="perks-head">Winner Perks &amp; Recognition:</div>
+          <ul>
+            {% for perk in p.perks_list %}
+            <li>{{ icon('check') }} <span>{{ perk }}</span></li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  {% endif %}
 
   <!-- SECTION 2: PERKS FOR ALL ATTENDEES -->
   <div class="sec-head" style="margin-top:60px;">
@@ -107,7 +113,7 @@
     </p>
     <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
       <a href="/team-registration" class="btn-cta-main">
-        Register Your Team (₹50) {{ icon('arrow') }}
+        Register Your Team — Free {{ icon('arrow') }}
       </a>
       <a href="/events" class="btn-cta-sub">
         View Hackathon Schedule &amp; Tracks {{ icon('arrow') }}
@@ -141,11 +147,17 @@
 .prize-stats-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:18px;}
 .stat-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.85);border:1.5px solid #ded5fb;padding:8px 18px;border-radius:30px;font-size:14.5px;color:#1e1742;box-shadow:0 4px 15px rgba(109,40,217,.04);}
 .stat-pill b{color:#5b1ed6;}
+.prize-summary-grid{display:grid;grid-template-columns:repeat(2,minmax(220px,300px));justify-content:center;gap:20px;margin:28px auto 0;}
+.prize-summary-card{background:#fff;border:1.5px solid rgba(168,85,247,.28);border-radius:24px;padding:24px;box-shadow:0 12px 30px rgba(109,40,217,.08);display:flex;flex-direction:column;align-items:center;gap:8px;transition:transform .2s,box-shadow .2s;}
+.prize-summary-card:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(109,40,217,.14);}
+.prize-summary-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:#ede7fd;color:var(--primary);font-size:23px;}
+.prize-summary-label{font-size:14px;font-weight:800;color:#5b4e80;text-transform:uppercase;letter-spacing:.06em;}
+.prize-summary-card strong{font-size:clamp(32px,5vw,42px);line-height:1;color:#5b1ed6;letter-spacing:-.03em;}
 
 /* PODIUM GRID */
 .podium-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:24px;align-items:stretch;}
-.podium-card{background:#ffffff;border:1.5px solid rgba(168,85,247,.22);border-radius:26px;padding:32px 28px;box-shadow:0 14px 40px rgba(109,40,217,.07);display:flex;flex-direction:column;position:relative;transition:all .3s;}
-.podium-card:hover{transform:translateY(-4px);box-shadow:0 20px 50px rgba(109,40,217,.12);}
+.podium-card{background:#ffffff;border:1.5px solid rgba(168,85,247,.22);border-radius:26px;padding:32px 28px;box-shadow:0 14px 40px rgba(109,40,217,.07);display:flex;flex-direction:column;position:relative;transition:all .3s cubic-bezier(0.16,1,0.3,1);}
+.podium-card:hover{transform:translateY(-6px);box-shadow:0 22px 55px rgba(109,40,217,.15);border-color:#a855f7;}
 .podium-card.rank-1{background:linear-gradient(180deg,#fffdf7,#ffffff);box-shadow:0 18px 45px rgba(234,179,8,.15);}
 .podium-badge-wrap{margin-bottom:16px;}
 .podium-rank-badge{display:inline-block;padding:6px 16px;border-radius:20px;font-weight:800;font-size:14px;letter-spacing:.4px;}
@@ -163,8 +175,8 @@
 
 /* PERKS ALL GRID */
 .perks-all-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;}
-.perk-item-card{background:#ffffff;border:1.5px solid rgba(168,85,247,.22);border-radius:22px;padding:24px 22px;box-shadow:0 8px 24px rgba(109,40,217,.04);transition:all .2s;}
-.perk-item-card:hover{background:#faf7ff;border-color:var(--primary);}
+.perk-item-card{background:#ffffff;border:1.5px solid rgba(168,85,247,.22);border-radius:22px;padding:24px 22px;box-shadow:0 8px 24px rgba(109,40,217,.04);transition:all .25s cubic-bezier(0.16,1,0.3,1);}
+.perk-item-card:hover{background:#faf7ff;border-color:var(--primary);transform:translateY(-4px);box-shadow:0 14px 35px rgba(109,40,217,.1);}
 .perk-icon-circle{width:46px;height:46px;border-radius:14px;background:#ede7fd;color:var(--primary);display:grid;place-items:center;font-size:22px;margin-bottom:14px;}
 .perk-title{font-size:17px;font-weight:800;color:#0d0a1f;margin-bottom:6px;}
 .perk-desc{font-size:13.5px;color:#5c507e;line-height:1.5;}
@@ -194,6 +206,7 @@
   .prize-hero-sub{font-size:14.5px;margin-bottom:14px;}
   .prize-stats-strip{gap:8px;}
   .stat-pill{padding:6px 12px;font-size:12.5px;width:100%;max-width:280px;justify-content:center;}
+  .prize-summary-grid{grid-template-columns:1fr;max-width:280px;gap:14px;}
   
   /* Podium on Mobile */
   .podium-grid{grid-template-columns:1fr;gap:18px;}

@@ -63,7 +63,7 @@ def init_about_faq_tables(db_path):
                 ("institute_name", "Madhav Institute of Technology & Science (MITS), Gwalior"),
                 ("chapter_name", "ACM Student Chapter, MITS Gwalior"),
                 ("stat_hours", "12"),
-                ("stat_prize", "₹50,000+"),
+                ("stat_prize", "₹50K+"),
                 ("stat_teams", "100+"),
                 ("stat_mentors", "20+")
             ]
@@ -102,8 +102,8 @@ def init_about_faq_tables(db_path):
                  "The hackathon will take place offline on Sunday, January 17, 2027 at the MITS Campus and Innovation Labs, Gwalior (Madhya Pradesh).", 2),
                 ("general", "Is the hackathon completely offline / in-person?",
                  "Yes! ACM CodeNite 2027 is a 100% in-person, on-campus hackathon. Teams must be physically present at MITS Gwalior for check-in, build sprint, mentorship rounds, and final jury presentations.", 3),
-                ("general", "Is there a registration fee to participate?",
-                 "A nominal initial fee of ₹50 per team is collected during registration for team verification and confirmation. Once registered, full participation, food, midnight pizza, Wi-Fi, mentorship, and swag are completely free for all team members.", 4),
+                ("general", "Is the PPT screening round free?",
+                 "Yes. Registration and the PPT screening round are completely free. Shortlisted teams will be invited to the offline finale.", 4),
 
                 # Eligibility
                 ("eligibility", "Who is eligible to participate in ACM CodeNite?",
@@ -124,8 +124,8 @@ def init_about_faq_tables(db_path):
                  "The 5 broad innovation tracks (AI/ML, Web3, Web/Mobile, Cloud/Cyber, Open Innovation) and sample challenge briefs are available on the Events page. Detailed specific problem statements will be officially unlocked during the Grand Opening Ceremony on Day 1.", 11),
 
                 # Submissions
-                ("submissions", "What deliverables are required during the hackathon?",
-                 "Teams submit 3 key milestones via their online portal: Round 1 (Idea synopsis & PPT presentation deck), Round 2 (Mid-hack GitHub progress checkpoint), and Round 3 (Final GitHub repository, deployed live URL, and 2-minute video demo).", 12),
+                ("submissions", "What are the two rounds?",
+                 "Round 1 is a free PPT screening round. Teams shortlisted from it advance to Round 2, the offline finale.", 12),
                 ("submissions", "How will the projects be evaluated?",
                  "Projects are evaluated by industry judges and academic experts across 5 criteria: Innovation & Novelty (25%), Technical Complexity & Architecture (25%), Practical Impact & Feasibility (20%), UI/UX & Accessibility (15%), and Live Demo & Pitch Presentation (15%).", 13),
                 ("submissions", "How and when are cash prizes disbursed?",
@@ -136,8 +136,6 @@ def init_about_faq_tables(db_path):
                  "All meals—including buffet breakfast, hot lunch, high tea, evening dinner, midnight snacks, pizza, and 24/7 tea/coffee stations—are provided completely free of charge to all verified participants.", 15),
                 ("logistics", "Are there rest zones and sleeping arrangements?",
                  "Yes. MITS provides dedicated gender-separated air-conditioned resting halls with mattresses and blankets for participants wishing to take power naps during the overnight build.", 16),
-                ("logistics", "Whom should we contact in case of queries?",
-                 "You can reach out to the ACM CodeNite organizing committee via the official email support desk or approach the on-ground Helpdesk counters on campus throughout the event.", 17)
             ]
             c.executemany("INSERT INTO faq_items(category_slug, question, answer, order_idx) VALUES(?, ?, ?, ?)", faqs)
 

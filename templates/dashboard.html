@@ -1,5 +1,5 @@
 {% extends 'base.html' %}{% block main %}
-<div class="reg-container" style="max-width:1040px;">
+<div class="reg-container" style="max-width:1100px;">
 
   {% if team %}
   <!-- 1. TEAM HEADER CARD -->
@@ -8,7 +8,7 @@
       <div>
         <span class="reg-badge" style="margin-bottom:8px;">{{ icon('trophy') }} {{ team.domain or 'General' }}</span>
         <h1 style="font-size:clamp(30px,5vw,42px);font-weight:800;color:#0f0b24;margin:4px 0 6px;">{{ team.name }}</h1>
-        <p style="font-size:14px;color:#6b5d92;">Registered on {{ team.created_at[:10] if team.created_at else 'CodeNite 2027' }}</p>
+        <p style="font-size:14px;color:#6b5d92;">Registered on {{ (team.created_at|string)[:10] if team.created_at else 'CodeNite 2027' }}</p>
       </div>
 
       <!-- EDIT TEAM BUTTON -->
@@ -19,7 +19,7 @@
       </div>
     </div>
 
-    <!-- CREDENTIALS & PAYMENT STATUS BAR -->
+    <!-- TEAM CREDENTIALS -->
     <div class="dash-stats-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:24px;padding-top:22px;border-top:1.5px solid #f0eaff;">
       
       <!-- TEAM ID (LOCKED) -->
@@ -40,25 +40,133 @@
         </div>
       </div>
 
-      <!-- PAYMENT STATUS (LOCKED) -->
-      <div class="dash-stat-box">
-        <div class="dash-stat-label">PAYMENT (₹50) <span class="tag-lock">🔒 Locked</span></div>
-        <div style="margin-top:6px;display:flex;align-items:center;gap:8px;">
-          {% if team.payment_status == 'Verified' %}
-          <span class="pay-tag-verified">✓ Verified</span>
-          {% else %}
-          <span class="pay-tag-pending">⏳ {{ team.payment_status }}</span>
-          {% endif %}
-          {% if team.payment_screenshot %}
-          <a href="{{ url_for('static', filename=team.payment_screenshot) }}" target="_blank" class="btn-receipt">Receipt ↗</a>
-          {% endif %}
-        </div>
-      </div>
-
     </div>
   </div>
 
-  <!-- 2. TEAM MEMBERS ROSTER -->
+  <!-- 2. PPT SUBMISSION SECTION -->
+  {% set rounds = [] %}
+  {% set submissions = {} %}
+  {# Fetch round 1 data via context - we pass it from the route #}
+  {% if r1_round %}
+  <div class="reg-card" style="margin-bottom:28px;padding:28px 32px;border:1.5px solid {{ '#86efac' if r1_sub else '#e0d5fa' }};background:{{ 'linear-gradient(180deg,#fdfffd,#fff)' if r1_sub else '#fff' }};">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+      <div>
+        <span style="font-size:12px;font-weight:800;color:#6d28d9;text-transform:uppercase;letter-spacing:.6px;">{{ r1_round.stage_name }}</span>
+        <h2 style="font-size:22px;font-weight:800;color:#0f0b24;margin:4px 0;">{{ r1_round.title }}</h2>
+        <div style="font-size:13px;color:#6b5d92;">
+          🕒 Window: 
+          {% if r1_timing.start_formatted and r1_timing.end_formatted %}
+            {{ r1_timing.start_formatted }} → {{ r1_timing.end_formatted }}
+          {% else %}
+            {{ r1_round.deadline }}
+          {% endif %}
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        {% if r1_sub %}
+        <span style="background:#dcfce7;color:#166534;border:1px solid #86efac;padding:5px 14px;border-radius:14px;font-size:12.5px;font-weight:700;">✓ Submitted</span>
+        {% endif %}
+        {% if r1_timing.is_open %}
+        <span style="background:#dcfce7;color:#166534;border:1px solid #86efac;padding:5px 14px;border-radius:14px;font-size:12.5px;font-weight:700;">🟢 Open Now</span>
+        {% elif r1_timing.is_upcoming %}
+        <span style="background:#fef3c7;color:#92400e;border:1px solid #fde68a;padding:5px 14px;border-radius:14px;font-size:12.5px;font-weight:700;">⏳ Opens Soon</span>
+        {% else %}
+        <span style="background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;padding:5px 14px;border-radius:14px;font-size:12.5px;font-weight:700;">🔒 Closed</span>
+        {% endif %}
+      </div>
+    </div>
+
+    <p style="font-size:14px;color:#4c416e;line-height:1.55;margin-bottom:16px;">{{ r1_round.description }}</p>
+
+    {% if r1_sub %}
+    <!-- EXISTING SUBMISSION PREVIEW -->
+    <div style="background:#f8faff;border:1.5px solid #bbf7d0;border-radius:16px;padding:18px 22px;margin-bottom:14px;">
+      <div style="font-size:14px;font-weight:700;color:#166534;border-bottom:1px solid #dcfce7;padding-bottom:8px;margin-bottom:10px;">
+        ✓ Submitted: <b>{{ r1_sub.project_title or 'Untitled Project' }}</b>
+        <span style="font-size:12px;color:#6b5d92;float:right;">{{ (r1_sub.updated_at or r1_sub.submitted_at or '')|string|truncate(16, True, '') }}</span>
+      </div>
+      {% if r1_sub.problem_statement %}
+      <div style="font-size:13px;font-weight:700;color:#6d28d9;background:#ede7fd;padding:6px 12px;border-radius:8px;margin-bottom:8px;">🎯 {{ r1_sub.problem_statement }}</div>
+      {% endif %}
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;">
+        {% if r1_sub.file_name %}
+        <a href="{{ url_for('serve_submission_file', sub_id=r1_sub.id) }}" target="_blank" style="display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #86efac;color:#15803d;padding:6px 14px;border-radius:12px;font-size:13px;font-weight:700;">📄 Download PDF</a>
+        {% endif %}
+        {% if r1_sub.drive_link %}
+        <a href="{{ r1_sub.drive_link }}" target="_blank" style="display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #c4b5fd;color:#6d28d9;padding:6px 14px;border-radius:12px;font-size:13px;font-weight:700;">🔗 Drive Link</a>
+        {% endif %}
+      </div>
+      {% if r1_timing.is_open %}
+      <button type="button" style="margin-top:12px;background:none;border:0;color:#6d28d9;font-size:13px;font-weight:700;cursor:pointer;text-decoration:underline;" onclick="document.getElementById('dash-r1-form').style.display=document.getElementById('dash-r1-form').style.display==='none'?'block':'none'">✏️ Edit Submission</button>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    {% if r1_timing.is_open %}
+    <div id="dash-r1-form" style="background:#faf7ff;border:1.5px dashed #a855f7;border-radius:18px;padding:22px 24px;{{ 'display:none;' if r1_sub else '' }}">
+      <form method="post" action="/events/submit/{{ r1_round.id }}" enctype="multipart/form-data">
+        <input type="hidden" name="csrf" value="{{ csrf() }}">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;">
+          <div class="fg">
+            <label>Project Title <span class="req">*</span></label>
+            <input type="text" name="project_title" value="{{ r1_sub.project_title if r1_sub else '' }}" placeholder="e.g. AI-Powered Healthcare Assistant" required>
+          </div>
+          <div class="fg">
+            <label>Problem Statement <span class="req">*</span></label>
+            <select name="problem_statement" required style="width:100%;padding:10px 14px;border-radius:12px;border:1.5px solid #a855f7;background:#fff;font-size:13.5px;">
+              <option value="">-- Select Problem Statement --</option>
+              {% for prob in all_problems %}
+              {% set opt_val = '[' ~ prob.code ~ '] ' ~ prob.title %}
+              <option value="{{ opt_val }}" {{ 'selected' if r1_sub and opt_val in (r1_sub.problem_statement or '') else '' }}>
+                [{{ prob.code }}] {{ prob.title }} ({{ prob.track_title }})
+              </option>
+              {% endfor %}
+            </select>
+          </div>
+        </div>
+        <div class="fg" style="margin-top:14px;">
+          <label>Solution Description <span class="req">*</span></label>
+          <textarea name="project_summary" rows="3" placeholder="Describe your solution, tech stack, and approach..." required>{{ r1_sub.project_summary if r1_sub else '' }}</textarea>
+        </div>
+        <div class="fg" style="margin-top:14px;">
+          <label>Uniqueness &amp; Innovation <span class="req">*</span></label>
+          <textarea name="uniqueness" rows="2" placeholder="What makes your solution unique?" required>{{ r1_sub.uniqueness if r1_sub else '' }}</textarea>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px;">
+          <div class="fg">
+            <label>Upload Presentation PDF <span class="req">*</span> <span style="font-weight:400;color:#dc2626;font-size:12px;">(.pdf only · Max 25MB)</span></label>
+            <input type="file" name="submission_file" accept=".pdf" {{ '' if r1_sub and r1_sub.file_name else 'required' }}>
+            {% if r1_sub and r1_sub.file_name %}
+            <small style="color:#047857;margin-top:4px;display:block;">Current: {{ r1_sub.file_name }} (upload new to replace)</small>
+            {% endif %}
+          </div>
+          <div class="fg">
+            <label>Backup Drive / Canva URL <span style="font-weight:400;color:#6b5d92;font-size:12px;">(Optional)</span></label>
+            <input type="url" name="drive_link" value="{{ r1_sub.drive_link if r1_sub else '' }}" placeholder="https://drive.google.com/...">
+          </div>
+        </div>
+        <div style="margin-top:18px;">
+          <button type="submit" style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(90deg,#5b1ed6,#8c45f7);color:#fff;border:0;border-radius:24px;padding:12px 26px;font-weight:800;font-size:15px;cursor:pointer;">📤 {{ 'Update Submission' if r1_sub else 'Submit Round 1 PPT' }}</button>
+        </div>
+      </form>
+    </div>
+    {% elif r1_timing.is_upcoming %}
+    <div style="background:#fffbeb;border:1.5px dashed #f59e0b;border-radius:16px;padding:16px 20px;color:#92400e;display:flex;align-items:flex-start;gap:12px;">
+      <div style="font-size:22px;">⏳</div>
+      <div><b>Submission window not open yet.</b><div style="font-size:13px;margin-top:3px;">Opens on <b>{{ r1_timing.start_formatted }}</b>. Prepare your PDF presentation.</div></div>
+    </div>
+    {% else %}
+    {% if not r1_sub %}
+    <div style="background:#fef2f2;border:1.5px dashed #ef4444;border-radius:16px;padding:16px 20px;color:#991b1b;display:flex;align-items:flex-start;gap:12px;">
+      <div style="font-size:22px;">🔒</div>
+      <div><b>Round 1 Submissions Closed.</b><div style="font-size:13px;margin-top:3px;">Deadline was <b>{{ r1_timing.end_formatted }}</b>.</div></div>
+    </div>
+    {% endif %}
+    {% endif %}
+  </div>
+  {% endif %}
+
+  <!-- 3. TEAM MEMBERS ROSTER -->
   <div class="dash-members-header" style="display:flex;justify-content:space-between;align-items:center;margin:32px 0 16px;flex-wrap:wrap;gap:12px;">
     <div>
       <h2 style="font-size:24px;font-weight:800;color:#0f0b24;">
@@ -170,7 +278,7 @@
         </select>
       </div>
       <p style="font-size:13px;color:#6b5d92;margin-bottom:16px;">
-        Note: Team ID, auto-generated Team Password, and Payment Screenshot are permanently locked and cannot be changed.
+        Note: Team ID and auto-generated Team Password are permanently locked and cannot be changed.
       </p>
       <div class="dash-modal-actions" style="display:flex;justify-content:flex-end;gap:10px;">
         <button type="button" class="btn-cancel" onclick="closeModal('edit-team-modal')">Cancel</button>
