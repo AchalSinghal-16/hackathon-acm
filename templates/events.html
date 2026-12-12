@@ -15,10 +15,15 @@
 
     <div class="event-stats-strip">
       <div class="stat-pill">{{ icon('clock') }} <b>{{ info.get('duration', '12 Continuous Hours') }}</b></div>
-      <div class="stat-pill">{{ icon('trophy') }} <b>{{ info.get('prize_pool', '₹50,000+ Prize Pool') }}</b></div>
+      <div class="stat-pill">{{ icon('trophy') }} <b>{{ info.get('prize_pool', '₹50K+ Prize Pool') }}</b></div>
       <div class="stat-pill">{{ icon('calendar') }} <b>{{ info.get('dates', 'January 17, 2027') }}</b></div>
       <div class="stat-pill">{{ icon('globe') }} <b>{{ info.get('venue', 'MITS Campus, Gwalior') }}</b></div>
       <div class="stat-pill">{{ icon('users') }} <b>{{ info.get('team_size', '4 to 6 Members/Team') }}</b></div>
+    </div>
+
+    <div class="event-rounds-overview">
+      <article class="event-round-overview-card"><span>Round 1</span><h3>PPT Screening</h3><p>Submit your PPT for screening. This round is completely free.</p></article>
+      <article class="event-round-overview-card"><span>Round 2</span><h3>Offline Finale</h3><p>Shortlisted teams present their solution live at the offline finale.</p></article>
     </div>
   </div>
 
@@ -37,13 +42,7 @@
         </div>
       </div>
       <div class="portal-status-wrap">
-        {% if team.payment_status == 'Verified' or team.payment_status == 'Approved' %}
-        <span class="badge-status status-verified">{{ icon('check') }} Payment Verified &amp; Confirmed</span>
-        {% elif team.payment_status == 'Pending Verification' %}
-        <span class="badge-status status-pending">{{ icon('clock') }} Payment Pending Verification</span>
-        {% else %}
-        <span class="badge-status status-rejected">{{ icon('info') }} {{ team.payment_status }}</span>
-        {% endif %}
+        <span class="badge-status status-verified">{{ icon('check') }} Registration Confirmed</span>
         <a href="/dashboard" class="btn-portal-dash">{{ icon('users') }} Team Dashboard</a>
       </div>
     </div>
@@ -51,7 +50,7 @@
     <!-- STAGES STEPPER -->
     <div class="stepper-wrap">
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
-        <div class="stepper-title" style="margin-bottom:0;">Hackathon 3-Stage Milestone Progress</div>
+        <div class="stepper-title" style="margin-bottom:0;">Two-Round Selection Process</div>
         <div style="font-size:12px;color:#6d28d9;background:#ede7fd;padding:4px 12px;border-radius:20px;font-weight:700;display:inline-flex;align-items:center;gap:6px;">
           {{ icon('clock') }} Indian Standard Time (IST) · Server Verified
         </div>
@@ -75,37 +74,17 @@
           </div>
         </div>
 
-        <!-- ROUND 2 STEP -->
+        <!-- ROUND 2 STEP: OFFLINE FINALE -->
         {% set r2 = rounds[1] if rounds|length > 1 else none %}
-        {% set sub2 = submissions.get(r2.id) if r2 else none %}
-        <div class="step-line {{ 'step-line-done' if sub2 else '' }}"></div>
-        <div class="step-item {{ 'step-completed' if sub2 else ('step-active' if team_qualified_round >= 2 and r2 and r2.timing.is_open else '') }}">
-          <div class="step-circle">{{ icon('check') if sub2 else '2' }}</div>
-          <div class="step-label">Round 2: Prototype</div>
+        <div class="step-line {{ 'step-line-done' if team_qualified_round >= 2 else '' }}"></div>
+        <div class="step-item {{ 'step-completed' if team_qualified_round >= 2 else '' }}">
+          <div class="step-circle">{{ icon('trophy') if team_qualified_round >= 2 else '2' }}</div>
+          <div class="step-label">Round 2: Offline Finale</div>
           <div class="step-sub">
-            {% if sub2 %}
-              Submitted
-            {% elif team_qualified_round >= 2 %}
-              {{ 'Open Now' if r2 and r2.timing.is_open else 'Shortlisted' }}
-            {% else %}
-              Shortlist Pending
-            {% endif %}
-          </div>
-        </div>
-
-        <!-- ROUND 3 STEP (OFFLINE) -->
-        {% set r3 = rounds[2] if rounds|length > 2 else none %}
-        <div class="step-line {{ 'step-line-done' if team_qualified_round >= 3 else '' }}"></div>
-        <div class="step-item {{ 'step-completed' if team_qualified_round >= 3 else '' }}">
-          <div class="step-circle">
-            {% if team_qualified_round >= 3 %}{{ icon('trophy') }}{% else %}3{% endif %}
-          </div>
-          <div class="step-label">Round 3: Offline Finals</div>
-          <div class="step-sub">
-            {% if team_qualified_round >= 3 %}
+            {% if team_qualified_round >= 2 %}
               Finalist Pass
             {% else %}
-              Offline Stage
+              PPT Screening Pending
             {% endif %}
           </div>
         </div>
@@ -187,8 +166,8 @@
           {% endif %}
 
           <div class="sub-preview-links">
-            {% if sub.file_path %}
-            <a href="{{ url_for('static', filename='uploads/submissions/' + sub.file_path) }}" target="_blank" class="sub-link-chip">
+            {% if sub.file_name %}
+            <a href="{{ url_for('serve_submission_file', sub_id=sub.id) }}" target="_blank" class="sub-link-chip">
               {{ icon('doc') }} Download Project Presentation (PDF)
             </a>
             {% endif %}
@@ -250,9 +229,9 @@
             <div class="form-grid col-2" style="margin-top:14px;">
               <div class="fg">
                 <label>Upload Project Presentation (PDF Format Compulsory) <span class="req">*</span> <span style="font-weight:400;color:#dc2626;font-size:12px;">(.pdf ONLY · Max 25MB)</span></label>
-                <input type="file" name="submission_file" accept=".pdf" {{ '' if sub and sub.file_path else 'required' }}>
-                {% if sub and sub.file_path %}
-                <small style="color:#047857;margin-top:4px;display:block;">Current file: {{ sub.file_path }} (Uploading a new file will replace it)</small>
+                <input type="file" name="submission_file" accept=".pdf" {{ '' if sub and sub.file_name else 'required' }}>
+                {% if sub and sub.file_name %}
+                <small style="color:#047857;margin-top:4px;display:block;">Current file: {{ sub.file_name }} (Uploading a new file will replace it)</small>
                 {% endif %}
               </div>
               <div class="fg">
@@ -301,7 +280,7 @@
       <!-- ============================================== -->
       <!-- ROUND 2: GITHUB & WORKING PROTOTYPE (SHORTLIST) -->
       <!-- ============================================== -->
-      {% elif r.round_num == 2 %}
+      {% elif r.round_num == 2 and r.submission_type != 'offline_final' %}
       <div class="round-card {{ 'has-submission' if sub else '' }}">
         <div class="round-card-header">
           <div>
@@ -395,9 +374,9 @@
               {{ icon('globe') }} Live Web Deployment {{ icon('external') }}
             </a>
             {% endif %}
-            {% if sub.readme_file %}
-            <a href="{{ url_for('static', filename='uploads/submissions/' + sub.readme_file) }}" target="_blank" class="sub-link-chip">
-              {{ icon('doc') }} Download Uploaded README ({{ sub.readme_file.split('.')[-1]|upper }})
+            {% if sub.readme_file_name %}
+            <a href="{{ url_for('serve_readme_file', sub_id=sub.id) }}" target="_blank" rel="noopener" class="sub-link-chip">
+              {{ icon('doc') }} Download Uploaded README ({{ sub.readme_file_name.split('.')[-1]|upper }})
             </a>
             {% endif %}
           </div>
@@ -457,8 +436,8 @@
             <div class="fg" style="margin-top:14px;">
               <label>Upload README File (.md, .txt, or .pdf) <span style="font-weight:400;color:#6b5d92;font-size:12px;">(Optional file upload)</span></label>
               <input type="file" name="readme_file" accept=".md,.txt,.pdf">
-              {% if sub and sub.readme_file %}
-              <small style="color:#047857;margin-top:4px;display:block;">Current README file: {{ sub.readme_file }}</small>
+              {% if sub and sub.readme_file_name %}
+              <small style="color:#047857;margin-top:4px;display:block;">Current README file: {{ sub.readme_file_name }}</small>
               {% endif %}
             </div>
 
@@ -501,10 +480,10 @@
       </div>
 
       <!-- ============================================== -->
-      <!-- ROUND 3: OFFLINE FINAL EVALUATION (NO UPLOADS) -->
+      <!-- OFFLINE FINALE (NO UPLOADS) -->
       <!-- ============================================== -->
-      {% elif r.round_num == 3 %}
-      <div class="round-card" style="border:2px solid {{ '#facc15' if team_qualified_round >= 3 else '#e0d5fa' }};background:{{ 'linear-gradient(180deg,#fffdf5,#ffffff)' if team_qualified_round >= 3 else '#ffffff' }};">
+      {% elif r.round_num == 3 or r.submission_type == 'offline_final' %}
+      <div class="round-card" style="border:2px solid {{ '#facc15' if team_qualified_round >= 2 else '#e0d5fa' }};background:{{ 'linear-gradient(180deg,#fffdf5,#ffffff)' if team_qualified_round >= 2 else '#ffffff' }};">
         <div class="round-card-header">
           <div>
             <div class="round-stage-badge" style="color:#b45309;">{{ r.stage_name }}</div>
@@ -519,7 +498,7 @@
             </div>
           </div>
           <div>
-            {% if team_qualified_round >= 3 %}
+            {% if team_qualified_round >= 2 %}
             <span style="font-size:13px;font-weight:800;color:#854d0e;background:#fef9c3;border:1.5px solid #facc15;padding:6px 16px;border-radius:20px;display:inline-flex;align-items:center;gap:6px;">
               🏆 Grand Jury Finalist Pass
             </span>
@@ -534,7 +513,7 @@
         <p class="round-desc">{{ r.description }}</p>
 
         <!-- NO UPLOADS/FORM: DISPLAY OFFLINE VENUE & FINALIST DETAILS -->
-        {% if team_qualified_round >= 3 %}
+        {% if team_qualified_round >= 2 %}
         <!-- GOLDEN FINALIST PASS -->
         <div style="background:linear-gradient(135deg,#fefce8,#fef9c3);border:2px solid #eab308;border-radius:20px;padding:24px 28px;margin-top:16px;box-shadow:0 10px 30px rgba(234,179,8,0.15);">
           <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;border-bottom:1.5px dashed #ca8a04;padding-bottom:16px;margin-bottom:18px;">
@@ -606,7 +585,7 @@
           </div>
 
           <p style="font-size:14px;color:#4c416e;line-height:1.6;margin-bottom:14px;">
-            Round 3 is the exclusive offline climax of ACM CodeNite 2027. There is <b>no online submission or form upload</b> for this round. Top teams shortlisted by the jury after evaluating Round 2 prototypes will receive their official offline stage reporting pass right here.
+            The offline finale is the final stage of ACM CodeNite 2027. There is <b>no online submission or form upload</b> for this round. Teams shortlisted after PPT screening will receive their official offline stage reporting pass here.
           </p>
 
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;background:#ffffff;border:1px solid #ede7fd;border-radius:14px;padding:14px 18px;">
@@ -820,7 +799,7 @@
     </p>
     <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
       <a href="/team-registration" class="btn-cta-main">
-        Register Your Team Now (₹50) {{ icon('arrow') }}
+        Register Your Team Now — Free {{ icon('arrow') }}
       </a>
       <a href="/login" class="btn-cta-sub">
         Existing Team? Login {{ icon('arrow') }}
@@ -851,6 +830,9 @@
 .event-hero-title{font-size:clamp(36px,6vw,56px);font-weight:800;color:#0d0a1f;letter-spacing:-.03em;line-height:1.1;margin-bottom:12px;}
 .event-hero-title em{font-style:normal;color:var(--primary);}
 .event-hero-sub{font-size:clamp(16px,2vw,20px);color:#5b4e80;max-width:720px;margin:0 auto 24px;font-weight:500;}
+.event-rounds-overview{display:grid;grid-template-columns:repeat(2,minmax(220px,330px));justify-content:center;gap:18px;margin:28px auto 0;text-align:left;}
+.event-round-overview-card{background:#fff;border:1.5px solid rgba(168,85,247,.28);border-radius:20px;padding:20px 22px;box-shadow:0 10px 25px rgba(109,40,217,.07);}
+.event-round-overview-card span{font-size:12px;font-weight:800;color:#6d28d9;text-transform:uppercase;letter-spacing:.08em;}.event-round-overview-card h3{font-size:20px;color:#0d0a1f;margin:6px 0;}.event-round-overview-card p{font-size:14px;color:#5b4e80;line-height:1.5;margin:0;}
 .event-stats-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:18px;}
 .stat-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.8);border:1.5px solid #ded5fb;padding:8px 18px;border-radius:30px;font-size:14.5px;color:#1e1742;box-shadow:0 4px 15px rgba(109,40,217,.04);}
 .stat-pill b{color:#5b1ed6;}
@@ -1007,6 +989,7 @@
   .event-hero-badge{font-size:13px;padding:6px 14px;margin-bottom:10px;}
   .event-hero-title{font-size:clamp(26px,8vw,34px);line-height:1.15;margin-bottom:8px;}
   .event-hero-sub{font-size:14.5px;margin-bottom:14px;}
+  .event-rounds-overview{grid-template-columns:1fr;max-width:310px;gap:12px;}
   .event-stats-strip{gap:8px;}
   .stat-pill{padding:6px 12px;font-size:12.5px;width:100%;max-width:280px;justify-content:center;}
   

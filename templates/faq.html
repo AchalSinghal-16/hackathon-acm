@@ -10,14 +10,14 @@
       Frequently Asked <em>Questions</em>
     </h1>
     <p class="faq-hero-sub">
-      Got questions about team formation, the ₹50 fee, code rules, meals, or judging? Everything you need to know is right here.
+      Got questions about team formation, PPT screening, meals, or judging? Everything you need to know is right here.
     </p>
 
     <!-- LIVE SEARCH BAR -->
     <div class="faq-search-wrap">
       <div class="faq-search-box">
         <span class="search-icon">{{ icon('help') }}</span>
-        <input type="text" id="faq-search-input" placeholder="Search questions (e.g. team size, ₹50 fee, food, ppt, college)..." oninput="filterFaqs()">
+        <input type="text" id="faq-search-input" placeholder="Search questions (e.g. team size, food, PPT, college)..." oninput="filterFaqs()">
         <button type="button" class="btn-clear-search" id="clear-search-btn" onclick="clearSearch()" style="display:none;">✕</button>
       </div>
     </div>
@@ -54,23 +54,6 @@
     </div>
   </div>
 
-  <!-- STILL HAVE QUESTIONS HELP CARD -->
-  <div class="help-desk-card">
-    <div class="help-left">
-      <div class="help-icon-wrap">{{ icon('mail') }}</div>
-      <div>
-        <h3 style="font-size:22px;font-weight:800;color:#0d0a1f;margin-bottom:4px;">Still have questions?</h3>
-        <p style="font-size:14.5px;color:#5a4f7c;margin:0;">Our student organizing committee is here to help you around the clock.</p>
-      </div>
-    </div>
-    <div class="help-right">
-      <a href="mailto:support@acm-mits.in" class="help-contact-btn">
-        {{ icon('mail') }} support@acm-mits.in
-      </a>
-      <span class="help-note">📍 On-ground Helpdesk active throughout Day 1–3</span>
-    </div>
-  </div>
-
   <!-- BOTTOM CALL TO ACTION -->
   <div class="faq-cta-box">
     {% if not team %}
@@ -80,7 +63,7 @@
     </p>
     <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
       <a href="/team-registration" class="btn-cta-main">
-        Register Your Team (₹50) {{ icon('arrow') }}
+        Register Your Team — Free {{ icon('arrow') }}
       </a>
       <a href="/events" class="btn-cta-sub">
         Explore 12-Hour Schedule {{ icon('arrow') }}

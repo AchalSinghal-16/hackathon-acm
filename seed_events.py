@@ -179,11 +179,10 @@ def init_event_tables(db_path):
             ]
             c.executemany("INSERT INTO event_judging(criterion, weightage, description, order_idx) VALUES(?, ?, ?, ?)", judging)
 
-            # 7. event_rounds (3-Round Milestone Hackathon Event)
+            # 7. event_rounds (Two-round selection process)
             rounds = [
-                (1, "Round 1: Idea Pitch & Solution Deck (PDF)", "Stage 1 · PPT Screening & Ideation", "January 17, 2027 · 11:30 AM IST", "Open Now", "Submit your project presentation (PDF format compulsory), select your allocated problem statement from the dropdown, and detail your proposed solution architecture, technical approach, and unique novelty.", "ppt_deck", "2027-01-17 09:30", "2027-01-17 11:30", 1),
-                (2, "Round 2: Prototype Code, Repository & Video Demo", "Stage 2 · GitHub & Working Prototype", "January 17, 2027 · 04:30 PM IST", "Upcoming", "Only for teams shortlisted from Round 1. Submit your mandatory public GitHub repository, working live deployment link (if applicable), 2-to-5 minute video demo URL, and README file with setup and execution instructions.", "prototype", "2027-01-17 11:30", "2027-01-17 16:30", 2),
-                (3, "Round 3: Grand Jury Stage Pitch & Final Evaluation", "Stage 3 · Offline Finalist Showcase", "January 17, 2027 · 09:45 PM IST", "Upcoming", "Final offline evaluation round conducted on stage at the MITS Campus. No online submissions or file uploads are required. Shortlisted finalist teams present their live solution to the grand jury committee.", "offline_final", "2027-01-17 16:30", "2027-01-17 21:45", 3)
+                (1, "Round 1: PPT Screening", "Stage 1 · Free PPT Screening", "Open now", "Open Now", "Submit your project presentation in PDF format for the free PPT screening round. Shortlisted teams will advance to the offline finale.", "ppt_deck", "", "", 1),
+                (2, "Round 2: Offline Finale", "Stage 2 · Offline Finalist Showcase", "To be announced", "Upcoming", "Shortlisted teams present their solution live at the offline finale. No online submission or file upload is required for this round.", "offline_final", "", "", 2)
             ]
             c.executemany("INSERT INTO event_rounds(round_num, title, stage_name, deadline, status_label, description, submission_type, start_time, end_time, order_idx) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", rounds)
 
