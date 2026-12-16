@@ -1,0 +1,10 @@
+{
+  "name": "hackathon-acm-static",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static ACM CodeNite website",
+  "scripts": {
+    "build": "npm --prefix frontend run build",
+    "dev": "npm --prefix frontend run dev"
+  }
+}

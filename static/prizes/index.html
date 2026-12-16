@@ -1,138 +1,171 @@
-{% extends 'base.html' %}{% block main %}
+
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CodeNite Hackathon 2027</title>
+<script>(function(){function k(){var a=innerWidth/innerHeight,v=Math.min(1.3,Math.max(1,a/(16/9)));document.documentElement.style.setProperty("--kx",v.toFixed(4))}k();addEventListener("resize",k)})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=2027.4">
+<link rel="stylesheet" href="/css/responsive.css?v=2027.4">
+</head><body class="inner">
+<div class="toasts"></div>
+<div class="page">
+<header class="nav">
+  <a class="logo" href="/"><img class="logo-i" src="/images/Acm_logo.png" alt="ACM Logo"><span><b>Code<em>Nite</em></b><small>Hackathon 2027</small></span></a>
+  <button class="menu-btn" aria-label="Menu" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <nav class="nav-links" id="links">
+    <a href="/" class=""><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg> Home</a><a href="/events" class=""><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01"/></svg> Events</a><a href="/prizes" class="on"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg> Prizes</a><a href="/about" class=""><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg> About</a><a href="/faq" class=""><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg> FAQ</a>
+    
+  </nav>
+  <div class="nav-spacer"></div>
+</header>
+
 <div class="reg-container">
 
   <!-- PRIZES HERO BANNER -->
   <div class="prize-hero">
     <div class="prize-hero-badge">
-      {{ icon('trophy') }} ACM CodeNite 2027 · Rewards &amp; Opportunities
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg> ACM CodeNite 2027 · Rewards &amp; Opportunities
     </div>
     <h1 class="prize-hero-title">
       Compete for Glory, <em>Cash &amp; Opportunities</em>
     </h1>
     <p class="prize-hero-sub">
-      {{ overview.get('sub', "ACM CodeNite 2027 features a massive prize pool designed to reward technical depth, creative innovation, and tangible execution.") }}
+      ACM CodeNite 2027 features an exciting prize pool designed to reward technical depth, creative innovation, and tangible execution.
     </p>
 
     <div class="prize-summary-grid">
       <article class="prize-summary-card">
-        <span class="prize-summary-icon">{{ icon('trophy') }}</span>
+        <span class="prize-summary-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg></span>
         <span class="prize-summary-label">Total Prize Pool</span>
-        <strong>{{ overview.get('total_pool', '₹50K+') }}</strong>
+        <strong>₹50K+</strong>
       </article>
       <article class="prize-summary-card">
-        <span class="prize-summary-icon">{{ icon('bolt') }}</span>
+        <span class="prize-summary-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="currentColor"/></svg></span>
         <span class="prize-summary-label">Direct Cash Awards</span>
-        <strong>{{ overview.get('cash_pool', '₹15K+') }}</strong>
+        <strong>₹15K+</strong>
       </article>
     </div>
   </div>
 
-  {% if podium %}
-    <!-- SECTION 1: PODIUM PRIZES -->
-    <div class="sec-head" style="margin-top:36px;">
-      <span class="sec-badge">{{ icon('trophy') }} Grand Winners</span>
-      <h2 class="sec-title">The Flagship <em>Podium</em></h2>
-    </div>
-
-    <div class="podium-grid">
-      {% for p in podium %}
-      <div class="podium-card rank-{{ p.rank }}" style="border-top: 5px solid {{ p.color_accent }};">
-        <div class="podium-badge-wrap">
-          <span class="podium-rank-badge" style="background:{{ p.color_accent }};color:#fff;">
-            {{ p.badge }}
-          </span>
-        </div>
-
-        <div class="podium-cash-box">
-          <span class="cash-label">CASH PRIZE</span>
-          <h3 class="cash-amount" style="color:{{ p.color_accent }};">{{ p.amount }}</h3>
-        </div>
-
-        <h4 class="podium-title">{{ p.title }}</h4>
-        <p class="podium-trophy">{{ icon('trophy') }} <b>Trophy:</b> {{ p.trophy }}</p>
-
-        <div class="podium-perks-list">
-          <div class="perks-head">Winner Perks &amp; Recognition:</div>
-          <ul>
-            {% for perk in p.perks_list %}
-            <li>{{ icon('check') }} <span>{{ perk }}</span></li>
-            {% endfor %}
-          </ul>
-        </div>
-      </div>
-      {% endfor %}
-    </div>
-  {% endif %}
+  
 
   <!-- SECTION 2: PERKS FOR ALL ATTENDEES -->
   <div class="sec-head" style="margin-top:60px;">
-    <span class="sec-badge">{{ icon('sparkles') }} Participation Bounty</span>
+    <span class="sec-badge"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3z"/></svg> Participation Bounty</span>
     <h2 class="sec-title">Perks for <em>Every Participant</em></h2>
     <p class="sec-sub">At ACM CodeNite, every builder who stays the course and presents their project receives tangible perks, certificates, and recognition.</p>
   </div>
 
   <div class="perks-all-grid">
-    {% for perk in perks %}
+    
     <div class="perk-item-card">
       <div class="perk-icon-circle">
-        {{ icon(perk.icon) }}
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h8"/></svg>
       </div>
-      <h4 class="perk-title">{{ perk.title }}</h4>
-      <p class="perk-desc">{{ perk.description }}</p>
+      <h4 class="perk-title">Official ACM &amp; MITS Certificates</h4>
+      <p class="perk-desc">Nationally recognized verified Certificate of Participation for every attendee who builds and presents their solution.</p>
     </div>
-    {% endfor %}
+    
+    <div class="perk-item-card">
+      <div class="perk-icon-circle">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      </div>
+      <h4 class="perk-title">Free Cloud Credits &amp; Developer Perks</h4>
+      <p class="perk-desc">Free cloud computing credits, API keys, and premium developer tools from hackathon partners and sponsors.</p>
+    </div>
+    
+    <div class="perk-item-card">
+      <div class="perk-icon-circle">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>
+      </div>
+      <h4 class="perk-title">12-Hour Continuous Meals &amp; Snacks</h4>
+      <p class="perk-desc">Hot buffet breakfast, lunch, dinner, high tea, energy drinks, and continuous tea/coffee bar.</p>
+    </div>
+    
+    <div class="perk-item-card">
+      <div class="perk-icon-circle">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="currentColor"/></svg>
+      </div>
+      <h4 class="perk-title">Exclusive Swag &amp; Merchandise</h4>
+      <p class="perk-desc">CodeNite 2027 limited-edition T-shirts, premium laptop vinyl stickers, ID badges, and custom event lanyards.</p>
+    </div>
+    
+    <div class="perk-item-card">
+      <div class="perk-icon-circle">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.2A5 5 0 0 1 22 19"/></svg>
+      </div>
+      <h4 class="perk-title">Live Industry Mentorship &amp; Networking</h4>
+      <p class="perk-desc">Direct guidance on the floor from senior architects, startup founders, and engineers throughout the 12-hour sprint.</p>
+    </div>
+    
+    <div class="perk-item-card">
+      <div class="perk-icon-circle">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+      </div>
+      <h4 class="perk-title">Internship &amp; Recruitment Exposure</h4>
+      <p class="perk-desc">Direct talent consideration and resume circulation to hiring managers and recruiters from partner companies.</p>
+    </div>
+    
   </div>
 
   <!-- SECTION 3: PRIZE RULES & DISBURSEMENT TERMS -->
   <div class="sec-head" style="margin-top:60px;">
-    <span class="sec-badge">{{ icon('doc') }} Guidelines</span>
+    <span class="sec-badge"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h8"/></svg> Guidelines</span>
     <h2 class="sec-title">Disbursement &amp; <em>Terms</em></h2>
     <p class="sec-sub">Transparent rules governing award evaluation, verification, and direct prize transfers.</p>
   </div>
 
   <div class="prize-terms-card">
     <div class="terms-card-head">
-      {{ icon('info') }} Official Prize Disbursement Terms
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg> Official Prize Disbursement Terms
     </div>
     <ul class="prize-terms-list">
-      {% for rule in rules %}
+      
       <li>
         <span class="rule-bullet">✓</span>
-        <p>{{ rule.rule_text }}</p>
+        <p>All prize amounts are distributed on a per-team basis and will be disbursed directly to the designated Team Leader via bank wire / UPI within 7–10 working days after the closing ceremony.</p>
       </li>
-      {% endfor %}
+      
+      <li>
+        <span class="rule-bullet">✓</span>
+        <p>Taxes and statutory deductions (if applicable under Indian law) will be deducted at source (TDS) as per government guidelines.</p>
+      </li>
+      
+      <li>
+        <span class="rule-bullet">✓</span>
+        <p>Teams must present a functioning live prototype during the Grand Jury evaluation round to be eligible for any podium or category prize.</p>
+      </li>
+      
+      <li>
+        <span class="rule-bullet">✓</span>
+        <p>Special category prizes (e.g. Best All-First-Year Team) are stackable with podium awards if a team wins both on merit.</p>
+      </li>
+      
+      <li>
+        <span class="rule-bullet">✓</span>
+        <p>All members of winning teams must be verified students with valid college ID cards presented during physical check-in.</p>
+      </li>
+      
     </ul>
   </div>
 
   <!-- BOTTOM CALL TO ACTION -->
   <div class="prize-cta-box">
-    {% if not team %}
-    <h3 style="font-size:28px;font-weight:800;color:#0d0a1f;margin-bottom:8px;">Ready to Claim Your Share of the Pool?</h3>
+    
+    <h3 style="font-size:28px;font-weight:800;color:#0d0a1f;margin-bottom:8px;">Explore the Rewards &amp; Recognition</h3>
     <p style="font-size:16px;color:#5a4f7c;max-width:580px;margin:0 auto 24px;">
-      Registrations are live for ACM CodeNite 2027! Gather your squad of 4 to 6 members, register your team, and compete against top tech innovators.
-    </p>
-    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
-      <a href="/team-registration" class="btn-cta-main">
-        Register Your Team — Free {{ icon('arrow') }}
-      </a>
-      <a href="/events" class="btn-cta-sub">
-        View Hackathon Schedule &amp; Tracks {{ icon('arrow') }}
-      </a>
-    </div>
-    {% else %}
-    <h3 style="font-size:28px;font-weight:800;color:#0d0a1f;margin-bottom:8px;">Aim for the Top, Team {{ team.name }}!</h3>
-    <p style="font-size:16px;color:#5a4f7c;max-width:580px;margin:0 auto 24px;">
-      You are registered in the <b>{{ team.domain }}</b> track. Focus on execution, technical depth, and milestone submissions to make the podium.
+      Review the hackathon recognition categories and the schedule for ACM CodeNite 2027.
     </p>
     <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
       <a href="/events" class="btn-cta-main">
-        {{ icon('upload') }} Go to Milestone Submissions
+        View Hackathon Schedule <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
-      <a href="/dashboard" class="btn-cta-sub">
-        {{ icon('users') }} Team Dashboard
+      <a href="/events" class="btn-cta-sub">
+        View Hackathon Schedule &amp; Tracks <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
     </div>
-    {% endif %}
+    
   </div>
 
 </div>
@@ -239,4 +272,8 @@
   .btn-cta-main,.btn-cta-sub{width:100%;justify-content:center;font-size:14.5px;padding:12px 20px;}
 }
 </style>
-{% endblock %}
+
+</div>
+<script src="/js/main.js"></script>
+
+</body></html>

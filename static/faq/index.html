@@ -1,0 +1,354 @@
+
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CodeNite Hackathon 2027</title>
+<script>(function(){function k(){var a=innerWidth/innerHeight,v=Math.min(1.3,Math.max(1,a/(16/9)));document.documentElement.style.setProperty("--kx",v.toFixed(4))}k();addEventListener("resize",k)})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=2027.4">
+<link rel="stylesheet" href="/css/responsive.css?v=2027.4">
+</head><body class="inner">
+<div class="toasts"></div>
+<div class="page">
+<header class="nav">
+  <a class="logo" href="/"><img class="logo-i" src="/images/Acm_logo.png" alt="ACM Logo"><span><b>Code<em>Nite</em></b><small>Hackathon 2027</small></span></a>
+  <button class="menu-btn" aria-label="Menu" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <nav class="nav-links" id="links">
+    <a href="/" class=""><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg> Home</a><a href="/events" class=""><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01"/></svg> Events</a><a href="/prizes" class=""><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg> Prizes</a><a href="/about" class=""><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg> About</a><a href="/faq" class="on"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg> FAQ</a>
+    
+  </nav>
+  <div class="nav-spacer"></div>
+</header>
+
+<div class="reg-container">
+
+  <!-- FAQ HERO BANNER -->
+  <div class="faq-hero">
+    <div class="faq-hero-badge">
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg> ACM CodeNite 2027 · Help &amp; Support Hub
+    </div>
+    <h1 class="faq-hero-title">
+      Frequently Asked <em>Questions</em>
+    </h1>
+    <p class="faq-hero-sub">
+      Got questions about team formation, PPT screening, meals, or judging? Everything you need to know is right here.
+    </p>
+
+    <!-- LIVE SEARCH BAR -->
+    <div class="faq-search-wrap">
+      <div class="faq-search-box">
+        <span class="search-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg></span>
+        <input type="text" id="faq-search-input" placeholder="Search questions (e.g. team size, food, PPT, college)..." oninput="filterFaqs()">
+        <button type="button" class="btn-clear-search" id="clear-search-btn" onclick="clearSearch()" style="display:none;">✕</button>
+      </div>
+    </div>
+
+    <!-- CATEGORY PILLS -->
+    <div class="faq-cat-pills">
+      <button class="cat-pill active" onclick="filterCategory('all', this)">All Questions</button>
+      
+      <button class="cat-pill" onclick="filterCategory('general', this)">General &amp; Format</button>
+      
+      <button class="cat-pill" onclick="filterCategory('rules', this)">Code &amp; Guidelines</button>
+      
+      <button class="cat-pill" onclick="filterCategory('submissions', this)">Submissions &amp; Judging</button>
+      
+      <button class="cat-pill" onclick="filterCategory('logistics', this)">Venue &amp; Hospitality</button>
+      
+    </div>
+  </div>
+
+  <!-- FAQ ACCORDION LIST -->
+  <div class="faq-list-container" id="faq-list">
+    
+    <details class="faq-card" data-category="general">
+      <summary class="faq-question">
+        <span class="faq-q-text">What is ACM CodeNite 2027?</span>
+        <span class="faq-chevron"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </summary>
+      <div class="faq-answer">
+        <p>ACM CodeNite 2027 is Central India&#39;s premier 12-hour national offline hackathon organized by the ACM Student Chapter at Madhav Institute of Technology &amp; Science (MITS), Gwalior. Teams of 3 to 4 students build working prototypes over 12 hours on January 17, 2027 to solve real-world problems.</p>
+      </div>
+    </details>
+    
+    <details class="faq-card" data-category="general">
+      <summary class="faq-question">
+        <span class="faq-q-text">When and where is the hackathon taking place?</span>
+        <span class="faq-chevron"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </summary>
+      <div class="faq-answer">
+        <p>The hackathon will take place offline on Sunday, January 17, 2027 at the MITS Campus and Innovation Labs, Gwalior (Madhya Pradesh).</p>
+      </div>
+    </details>
+    
+    <details class="faq-card" data-category="general">
+      <summary class="faq-question">
+        <span class="faq-q-text">Is the hackathon completely offline / in-person?</span>
+        <span class="faq-chevron"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </summary>
+      <div class="faq-answer">
+        <p>Yes! ACM CodeNite 2027 is a 100% in-person, on-campus hackathon. Teams must be physically present at MITS Gwalior for check-in, build sprint, mentorship rounds, and final jury presentations.</p>
+      </div>
+    </details>
+    
+    <details class="faq-card" data-category="general">
+      <summary class="faq-question">
+        <span class="faq-q-text">What is the purpose of the PPT screening round?</span>
+        <span class="faq-chevron"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </summary>
+      <div class="faq-answer">
+        <p>The PPT screening round evaluates submitted concepts before the offline finale. Shortlisted teams advance to the final round.</p>
+      </div>
+    </details>
+    
+    
+    <details class="faq-card" data-category="rules">
+      <summary class="faq-question">
+        <span class="faq-q-text">Can we use pre-built or existing projects?</span>
+        <span class="faq-chevron"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </summary>
+      <div class="faq-answer">
+        <p>No. All project code and core implementation must be written fresh during the official 36-hour hackathon duration. You are free to use open-source libraries, public frameworks, APIs, and UI component kits, but pre-built proprietary software will lead to immediate disqualification.</p>
+      </div>
+    </details>
+    
+    <details class="faq-card" data-category="rules">
+      <summary class="faq-question">
+        <span class="faq-q-text">What should we bring with us to the venue?</span>
+        <span class="faq-chevron"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </summary>
+      <div class="faq-answer">
+        <p>Every participant must bring their personal laptop, charger, valid college ID card, government photo ID (Aadhaar/Driver&#39;s License), and any specific hardware or IoT development kits required for their project.</p>
+      </div>
+    </details>
+    
+    <details class="faq-card" data-category="rules">
+      <summary class="faq-question">
+        <span class="faq-q-text">Will the problem statements be provided beforehand?</span>
+        <span class="faq-chevron"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </summary>
+      <div class="faq-answer">
+        <p>The 5 broad innovation tracks (AI/ML, Web3, Web/Mobile, Cloud/Cyber, Open Innovation) and sample challenge briefs are available on the Events page. Detailed specific problem statements will be officially unlocked during the Grand Opening Ceremony on Day 1.</p>
+      </div>
+    </details>
+    
+    <details class="faq-card" data-category="submissions">
+      <summary class="faq-question">
+        <span class="faq-q-text">What are the two rounds?</span>
+        <span class="faq-chevron"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </summary>
+      <div class="faq-answer">
+        <p>Round 1 is a free PPT screening round. Teams shortlisted from it advance to Round 2, the offline finale.</p>
+      </div>
+    </details>
+    
+    <details class="faq-card" data-category="submissions">
+      <summary class="faq-question">
+        <span class="faq-q-text">How will the projects be evaluated?</span>
+        <span class="faq-chevron"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </summary>
+      <div class="faq-answer">
+        <p>Projects are evaluated by industry judges and academic experts across 5 criteria: Innovation &amp; Novelty (25%), Technical Complexity &amp; Architecture (25%), Practical Impact &amp; Feasibility (20%), UI/UX &amp; Accessibility (15%), and Live Demo &amp; Pitch Presentation (15%).</p>
+      </div>
+    </details>
+    
+    <details class="faq-card" data-category="submissions">
+      <summary class="faq-question">
+        <span class="faq-q-text">How and when are cash prizes disbursed?</span>
+        <span class="faq-chevron"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </summary>
+      <div class="faq-answer">
+        <p>All prize money is disbursed directly to the designated Team Leader&#39;s verified bank account or UPI within 7 to 10 working days following the closing ceremony, subject to statutory tax guidelines.</p>
+      </div>
+    </details>
+    
+    <details class="faq-card" data-category="logistics">
+      <summary class="faq-question">
+        <span class="faq-q-text">What hospitality and food arrangements are provided?</span>
+        <span class="faq-chevron"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </summary>
+      <div class="faq-answer">
+        <p>All meals—including buffet breakfast, hot lunch, high tea, evening dinner, midnight snacks, pizza, and 24/7 tea/coffee stations—are provided completely free of charge to all verified participants.</p>
+      </div>
+    </details>
+    
+    <details class="faq-card" data-category="logistics">
+      <summary class="faq-question">
+        <span class="faq-q-text">Are there rest zones and sleeping arrangements?</span>
+        <span class="faq-chevron"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </summary>
+      <div class="faq-answer">
+        <p>Yes. MITS provides dedicated gender-separated air-conditioned resting halls with mattresses and blankets for participants wishing to take power naps during the overnight build.</p>
+      </div>
+    </details>
+    
+
+    <!-- NO RESULTS MESSAGE -->
+    <div id="no-faq-msg" class="no-faq-card" style="display:none;">
+      <div style="font-size:36px;margin-bottom:8px;">🔍</div>
+      <h3 style="font-size:20px;font-weight:800;color:#0d0a1f;margin-bottom:6px;">No Matching Questions Found</h3>
+      <p style="font-size:14.5px;color:#6b5d92;margin-bottom:14px;">Try searching with different keywords like 'fee', 'team', 'food', or 'code', or reach out to our organizers below.</p>
+      <button type="button" class="cat-pill active" onclick="clearSearch()">View All Questions</button>
+    </div>
+  </div>
+
+  <!-- BOTTOM CALL TO ACTION -->
+  <div class="faq-cta-box">
+    
+    <h3 style="font-size:28px;font-weight:800;color:#0d0a1f;margin-bottom:8px;">Explore the Event Information</h3>
+    <p style="font-size:16px;color:#5a4f7c;max-width:580px;margin:0 auto 24px;">
+      Review the event schedule, rounds, and participation guidelines for ACM CodeNite 2027.
+    </p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+      <a href="/events" class="btn-cta-main">View 12-Hour Schedule <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="/events" class="btn-cta-sub">
+        Explore 12-Hour Schedule <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+    
+  </div>
+
+</div>
+
+<!-- STYLES SPECIFIC TO FAQ PAGE -->
+<style>
+.faq-hero{text-align:center;padding:28px 20px 30px;margin-bottom:20px;}
+.faq-hero-badge{display:inline-flex;align-items:center;gap:10px;background:#e9ddff;border:1.5px solid var(--secondary);color:#2b1a66;border-radius:30px;padding:8px 22px;font-weight:700;font-size:15px;margin-bottom:14px;}
+.faq-hero-title{font-size:clamp(34px,6vw,54px);font-weight:800;color:#0d0a1f;letter-spacing:-.03em;line-height:1.1;margin-bottom:12px;}
+.faq-hero-title em{font-style:normal;color:var(--primary);}
+.faq-hero-sub{font-size:clamp(16px,2vw,19px);color:#5b4e80;max-width:720px;margin:0 auto 26px;font-weight:500;}
+
+/* SEARCH BAR */
+.faq-search-wrap{max-width:680px;margin:0 auto 22px;}
+.faq-search-box{display:flex;align-items:center;gap:12px;background:#ffffff;border:2px solid rgba(168,85,247,.35);border-radius:30px;padding:8px 20px;box-shadow:0 8px 25px rgba(109,40,217,.08);transition:all .25s cubic-bezier(0.16,1,0.3,1);}
+.faq-search-box:focus-within{border-color:var(--primary);box-shadow:0 0 0 4px rgba(168,85,247,.18);transform:translateY(-1px);}
+.search-icon{color:var(--primary);font-size:22px;display:grid;}
+.faq-search-box input{flex:1;border:0;outline:0;font-family:inherit;font-size:16px;color:#120d2d;background:transparent;}
+.faq-search-box input::placeholder{color:#9d93be;}
+.btn-clear-search{background:none;border:0;color:#8b7fae;font-size:16px;cursor:pointer;padding:4px;}
+
+/* CATEGORY PILLS */
+.faq-cat-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px;}
+.cat-pill{background:#ffffff;border:1.5px solid #ded5fb;color:#3f326a;padding:8px 18px;border-radius:24px;font-size:14px;font-weight:700;cursor:pointer;transition:all .25s cubic-bezier(0.16,1,0.3,1);box-shadow:0 4px 14px rgba(109,40,217,.04);}
+.cat-pill:hover{background:#f6f1ff;color:var(--primary);border-color:var(--primary);transform:translateY(-2px);}
+.cat-pill.active{background:linear-gradient(135deg,#6d28d9 0%,#8b5cf6 100%);color:#fff;border-color:#6d28d9;box-shadow:0 4px 16px rgba(109,40,217,.3);transform:translateY(-2px);}
+
+/* FAQ ACCORDION LIST */
+.faq-list-container{max-width:960px;margin:32px auto 0;display:grid;gap:14px;}
+.faq-card{background:#ffffff;border:1.5px solid rgba(168,85,247,.22);border-radius:20px;box-shadow:0 8px 24px rgba(109,40,217,.04);transition:all .25s cubic-bezier(0.16,1,0.3,1);overflow:hidden;}
+.faq-card:hover{border-color:rgba(168,85,247,.65);transform:translateY(-2px);box-shadow:0 12px 30px rgba(109,40,217,.08);}
+.faq-card[open]{border-color:var(--primary);box-shadow:0 12px 35px rgba(109,40,217,.1);}
+.faq-question{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 26px;cursor:pointer;font-size:17.5px;font-weight:800;color:#0d0a1f;list-style:none;}
+.faq-question::-webkit-details-marker{display:none;}
+.faq-chevron{width:32px;height:32px;border-radius:10px;background:#f2ebfd;color:var(--primary);display:grid;place-items:center;font-size:16px;transition:transform .3s;flex-shrink:0;}
+.faq-chevron .i{transform:rotate(90deg);transition:transform .3s;}
+.faq-card[open] .faq-chevron .i{transform:rotate(-90deg);}
+.faq-answer{padding:0 26px 22px;border-top:1px solid #f4efff;margin-top:4px;padding-top:14px;}
+.faq-answer p{font-size:15px;color:#493d6e;line-height:1.65;margin:0;}
+
+.no-faq-card{background:#ffffff;border:2px dashed #c4b5fd;border-radius:24px;padding:40px 24px;text-align:center;}
+
+/* HELP DESK CARD */
+.help-desk-card{max-width:960px;margin:44px auto 0;background:#ffffff;border:1.5px solid rgba(168,85,247,.3);border-radius:24px;padding:26px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;box-shadow:0 10px 30px rgba(109,40,217,.06);}
+.help-left{display:flex;align-items:center;gap:16px;}
+.help-icon-wrap{width:52px;height:52px;border-radius:16px;background:#ede7fd;color:var(--primary);display:grid;place-items:center;font-size:24px;flex-shrink:0;}
+.help-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;}
+.help-contact-btn{display:inline-flex;align-items:center;gap:8px;background:#150f38;color:#fff;border:1.5px solid var(--accent);border-radius:20px;padding:10px 20px;font-weight:700;font-size:14px;transition:all .2s;}
+.help-contact-btn:hover{background:#2a1a5e;}
+.help-note{font-size:12.5px;color:#6b5d92;}
+
+/* CTA BOX */
+.faq-cta-box{margin:50px 0 20px;background:linear-gradient(135deg,#f8f4ff,#eee4ff);border:2px dashed #a855f7;border-radius:28px;padding:44px 28px;text-align:center;box-shadow:0 15px 40px rgba(109,40,217,.08);}
+.btn-cta-main{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(90deg,#5b1ed6,#8c45f7);color:#fff;border-radius:30px;padding:14px 32px;font-size:17px;font-weight:800;transition:all .2s;box-shadow:0 8px 24px rgba(109,40,217,.35);}
+.btn-cta-main:hover{filter:brightness(1.1);transform:translateY(-1px);}
+.btn-cta-sub{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--primary);border:2px solid var(--primary);border-radius:30px;padding:12px 28px;font-size:16px;font-weight:700;cursor:pointer;transition:all .2s;}
+.btn-cta-sub:hover{background:#f5efff;}
+
+/* MOBILE MEDIA QUERY */
+@media (max-width:768px){
+  .faq-hero{padding:16px 8px 20px;margin-bottom:14px;}
+  .faq-hero-badge{font-size:13px;padding:6px 14px;margin-bottom:10px;}
+  .faq-hero-title{font-size:clamp(26px,8vw,34px);line-height:1.15;margin-bottom:8px;}
+  .faq-hero-sub{font-size:14.5px;margin-bottom:18px;}
+  
+  .faq-search-box{padding:6px 16px;}
+  .faq-search-box input{font-size:14.5px;}
+  
+  .faq-cat-pills{justify-content:flex-start;overflow-x:auto;-webkit-overflow-scrolling:touch;flex-wrap:nowrap;padding-bottom:6px;}
+  .cat-pill{font-size:13px;padding:7px 14px;flex-shrink:0;}
+  
+  .faq-question{padding:18px 16px;font-size:16px;}
+  .faq-answer{padding:0 16px 18px;}
+  .faq-answer p{font-size:14px;}
+  
+  .help-desk-card{padding:20px 16px;flex-direction:column;align-items:stretch;}
+  .help-right{align-items:stretch;margin-top:6px;}
+  .help-contact-btn{justify-content:center;}
+  .help-note{text-align:center;}
+  
+  .faq-cta-box{padding:28px 16px;border-radius:20px;margin:32px 0 10px;}
+  .faq-cta-box h3{font-size:22px;}
+  .faq-cta-box p{font-size:14px;margin-bottom:18px;}
+  .btn-cta-main,.btn-cta-sub{width:100%;justify-content:center;font-size:14.5px;padding:12px 20px;}
+}
+</style>
+
+<script>
+let currentCat = 'all';
+
+function filterCategory(catSlug, btn) {
+  currentCat = catSlug;
+  document.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  applyFilters();
+}
+
+function filterFaqs() {
+  const query = document.getElementById('faq-search-input').value.trim();
+  const clearBtn = document.getElementById('clear-search-btn');
+  if (clearBtn) clearBtn.style.display = query ? 'inline-block' : 'none';
+  applyFilters();
+}
+
+function clearSearch() {
+  const input = document.getElementById('faq-search-input');
+  if (input) input.value = '';
+  const clearBtn = document.getElementById('clear-search-btn');
+  if (clearBtn) clearBtn.style.display = 'none';
+  currentCat = 'all';
+  document.querySelectorAll('.cat-pill').forEach((b, idx) => {
+    b.classList.toggle('active', idx === 0);
+  });
+  applyFilters();
+}
+
+function applyFilters() {
+  const query = document.getElementById('faq-search-input').value.toLowerCase().trim();
+  const cards = document.querySelectorAll('.faq-card');
+  let visibleCount = 0;
+
+  cards.forEach(card => {
+    const cardCat = card.getAttribute('data-category');
+    const text = card.textContent.toLowerCase();
+    const matchesCat = (currentCat === 'all' || cardCat === currentCat);
+    const matchesQuery = (!query || text.includes(query));
+
+    if (matchesCat && matchesQuery) {
+      card.style.display = 'block';
+      visibleCount++;
+    } else {
+      card.style.display = 'none';
+    }
+  });
+
+  const noMsg = document.getElementById('no-faq-msg');
+  if (noMsg) {
+    noMsg.style.display = visibleCount === 0 ? 'block' : 'none';
+  }
+}
+</script>
+
+</div>
+<script src="/js/main.js"></script>
+
+</body></html>
